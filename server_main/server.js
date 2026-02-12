@@ -9,7 +9,7 @@ const io = new Server(http1)
 // app.use(express.static("public"));
 
 io.on("connection", (socket)=>{
-    console.log("a user connected:",socket.id," with name: ",username)
+    console.log("a user connected:",socket.id)
 
     socket.on("chat message", (msg)=>{
         // data = { username, message }
