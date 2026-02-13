@@ -1,7 +1,7 @@
 import socketio
 from textual.app import App, ComposeResult
-from textual.widgets import Header, Footer, Input, RichLog
-from textual.containers import Vertical
+from textual.widgets import Header, Footer, Input, RichLog,Label
+from textual.containers import VerticalScroll
 from rich import align
 
 # 1. Setup Async Socket
@@ -18,21 +18,27 @@ class NodeChatApp(App):
         height: 1fr;
         border: solid #00ff00; 
         background: #252526;
-        color: #cccccc;
     }
     
     Input {
         dock: bottom;
         border: heavy #007acc;
     }
-    .myself{
-        margin-right:0;
+    .message{
+        width: 100%;
+        padding: 0 1;
+    }
+    .me{
+        content-align:right middle;
+    }
+    .them{
+        content-align:left middle;
     }
     """
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
-        yield RichLog(id="chat-box", markup=True)
+        yield VerticalScroll(id="chat-box")
         # Specific box for username  ======FIX COMING UP SOON=======
         yield Input(placeholder="Enter your username to join...", id="msg-input")
         yield Footer()
@@ -40,7 +46,7 @@ class NodeChatApp(App):
     async def on_mount(self) -> None:
         """Initialize connection and handlers."""
         self.username = None  # We don't have a name yet
-        self.log_widget = self.query_one("#chat-box", RichLog)
+        self.log_widget = self.query_one("#chat-box", VerticalScroll)
         
         # --- SOCKET HANDLERS ---
         
@@ -61,9 +67,12 @@ class NodeChatApp(App):
             
             # Formatting: If it's me, make it green; else, make it cyan
             if user == self.username:
-                self.log_widget.write(f"[bold green]{user}[/]: {msg}")
+                new_message = Label(f"[bold green]Me[/]: {msg}", classes="message me")
             else:
-                self.log_widget.write(f"[bold cyan]{user}[/]: {msg}")
+                new_message = Label(f"[bold cyan]{user}[/]: {msg}", classes="message them")
+
+            self.log_widget.mount(new_message)
+            new_message.scroll_visible()
 
         # --- CONNECT ---
         try:
@@ -82,7 +91,8 @@ class NodeChatApp(App):
         # STATE 1: If we don't have a username yet, set it.
         if self.username is None:
             self.username = value
-            self.log_widget.write(f"[italic]Welcome, {self.username}![/]")
+            welcome_message = Label(f"[italic]Welcome, {self.username}![/]")
+            self.log_widget.mount(welcome_message)
             
             # Change the input box to "Chat mode"
             input_widget.placeholder = f"Message as {self.username}..."
