@@ -1,0 +1,42 @@
+# =========================
+# Node.js / Express Backend
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json # (Optional: Ignore if you only want to track package.json, but usually good to keep)
+
+# =========================
+# Python / Textual Frontend
+# =========================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+env/
+.venv/
+env.bak/
+venv.bak/
+
+# Textual specific (if you generate logs)
+*.log
+
+# =========================
+# Environment Variables
+# =========================
+# NEVER push your secret keys, ports, or database URLs!
+.env
+.env.local
+.env.*.local
+
+# =========================
+# OS & Editor Files
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
