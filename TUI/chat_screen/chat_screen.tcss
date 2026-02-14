@@ -1,0 +1,26 @@
+Screen {
+    layout: vertical;
+    background: #1e1e1e;
+}
+
+#chat-box {
+    height: 1fr;
+    border: solid #00ff00; 
+    background: #252526;
+    color: #cccccc;
+}
+
+Input {
+    dock: bottom;
+    border: heavy #007acc;
+}
+
+.message{
+    width:100%;
+}
+.me{
+    content-align: right middle;
+}
+.them{
+    content-align: left middle;
+}

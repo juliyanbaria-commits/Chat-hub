@@ -1,0 +1,20 @@
+LoginScreen {
+    align: center middle;
+    background: #1e1e1e;
+}
+
+#Login-Container {
+    width: 50;
+    height: auto;
+    border: heavy #007acc;
+    padding: 1 2;
+    background: #252526; /* Added semicolon */
+}
+
+Label {
+    width: 100%;
+    content-align: center middle;
+    margin-bottom: 1;
+    color: #00ff00; /* Fixed $ to # and added semicolon */
+    text-style: bold;
+}
